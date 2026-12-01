@@ -497,7 +497,7 @@ dialog{border:1px solid var(--hair);box-shadow:0 24px 60px rgba(31,42,54,.18)}
 #dhead .tag{color:var(--ink);font-weight:600}
 .tag.k-cloth{background:#F6E3E0;color:#8A3A2C}.tag.k-bag{background:#F4EAD7;color:#7A5A22}.tag.k-shoe{background:#E3ECF5;color:#2F5276}
 .tag.k-vint{background:#EDE4D8;color:#6A4E2E}.tag.k-acc{background:#F3E6F0;color:#7D3E6C}.tag.k-frag{background:#ECE8F6;color:#5A4B8A}
-.tag.k-life{background:#E4F0E6;color:#3D6B47}.tag.k-art{background:#FDF0D8;color:#86601B}.tag.k-coll{background:#E6EEF0;color:#3C5D66}.tag.k-toy{background:#FCE5EC;color:#9A3557}
+.tag.k-life{background:#E4F0E6;color:#3D6B47}.tag.k-art{background:#FDF0D8;color:#86601B}.tag.k-coll{background:#E6EEF0;color:#3C5D66}.tag.k-toy{background:#FCE5EC;color:#9A3557}.tag.k-pet{background:#EFE8DC;color:#7A5A2E}
 .tag.f-queue{background:#F8E6E1;color:#8A3A2C}.tag.f-thai{background:#E4F0E6;color:#3D6B47}.tag.f-seafood{background:#E3ECF5;color:#2F5276}
 .tag.f-street{background:#FDF0D8;color:#86601B}.tag.f-cafe{background:#EDE4D8;color:#6A4E2E}.tag.f-dessert{background:#FCE5EC;color:#9A3557}.tag.f-night{background:#ECE8F6;color:#5A4B8A}
 /* ---------- 探索篩選精簡 ---------- */
@@ -1005,7 +1005,7 @@ function v40(k,cls,label){var v=V40[k]||V40.stay;return '<svg class="lineart'+(c
 
 /* ---------- 64 item icons ---------- */
 function stupa64(x,y,s){s=s||1;return '<path d="M'+(x-34*s)+' '+y+'h'+(68*s)+'v-'+(14*s)+'h-'+(68*s)+'z" fill="#B7C6D4" '+SK+'/><path d="M'+(x-26*s)+' '+(y-14*s)+'q'+(26*s)+' -'+(56*s)+' '+(52*s)+' 0z" fill="#B7C6D4" '+SK+'/><path d="M'+x+' '+(y-44*s)+'l'+(5*s)+' '+(10*s)+'h-'+(10*s)+'z M'+x+' '+(y-44*s)+'v-'+(30*s)+'" fill="#B7C6D4" '+SK+'/>';}
-var ICB={prang:MIL,skyline:COL,stupa:YAL,sea:MIL,market:YAL,bowl:YAL,dress:COL,shoe:MIL,hanger:WAL,jewel:COL,perfume:MIL,vase:WAL,frame:YAL,record:MIL,house:WAL,lion:YAL,lotus:COL,plane:MIL,bag:COL,toy:YAL};
+var ICB={prang:MIL,skyline:COL,stupa:YAL,sea:MIL,market:YAL,bowl:YAL,dress:COL,shoe:MIL,hanger:WAL,jewel:COL,perfume:MIL,vase:WAL,frame:YAL,record:MIL,house:WAL,lion:YAL,lotus:COL,plane:MIL,bag:COL,toy:YAL,paw:WAL};
 function icon(m){
   var g='',S=SK;
   switch(m){
@@ -1027,6 +1027,7 @@ function icon(m){
   case 'lion':g='<circle cx="32" cy="32" r="18" fill="'+YA+'" '+S+'/><circle cx="32" cy="34" r="10" fill="#fff" '+S+'/><circle cx="28" cy="32" r="1.5" fill="'+INK+'"/><circle cx="36" cy="32" r="1.5" fill="'+INK+'"/>';break;
   case 'lotus':g='<path d="M32 16q10 14 0 32-10-18 0-32zM32 48q-16-2-20-18 14 2 20 18zM32 48q16-2 20-18-14 2-20 18z" fill="'+CO+'" '+S+'/>';break;
   case 'plane':g='<path d="M8 34q0-5 6-5h30l8 5-8 5H14q-6 0-6-5z" fill="#fff" '+S+'/><path d="M26 29l6-12h6l-3 12zM28 39l4 10h6l-3-10z" fill="'+MI+'" '+S+'/>';break;
+  case 'paw':g='<ellipse cx="32" cy="40" rx="12" ry="10" fill="'+CO+'" '+S+'/><ellipse cx="18" cy="27" rx="5" ry="6.5" fill="'+MI+'" '+S+'/><ellipse cx="27" cy="18" rx="5" ry="6.5" fill="'+MI+'" '+S+'/><ellipse cx="37" cy="18" rx="5" ry="6.5" fill="'+MI+'" '+S+'/><ellipse cx="46" cy="27" rx="5" ry="6.5" fill="'+MI+'" '+S+'/>';break;
   case 'toy':g='<circle cx="22" cy="18" r="6" fill="'+CO+'" '+S+'/><circle cx="42" cy="18" r="6" fill="'+CO+'" '+S+'/><circle cx="32" cy="30" r="14" fill="#fff" '+S+'/><rect x="20" y="42" width="24" height="12" rx="5" fill="'+MI+'" '+S+'/><circle cx="27" cy="29" r="1.6" fill="'+INK+'"/><circle cx="37" cy="29" r="1.6" fill="'+INK+'"/><path d="M29 35q3 2 6 0" fill="none" '+S+'/>';break;
   default:g='<path d="M18 26h28l-3 26H21z" fill="'+CO+'" '+S+'/><path d="M26 26v-4a6 6 0 0 1 12 0v4" fill="none" '+S+'/>';}
   return '<div class="ico" style="--ib:'+(ICB[m]||PA)+'"><svg class="lineart" viewBox="0 0 64 64" aria-hidden="true">'+g+'</svg></div>';
@@ -1822,6 +1823,15 @@ FOODS.push({"id":"f-matchapeople","n":"Matcha People 抹茶","area":"Ari","addr"
 FOODS.push({"id":"f-chuanpisamai","n":"Chuanpisamai Cafe 復古咖啡廳","area":"Ari","addr":"Ari Samphan Soi 7, Bangkok","c":["cafe"],"d":"三層樓老房子改的復古咖啡廳，蕾絲窗簾、古董家具，很有老曼谷的氛圍，適合拍照。由同名服飾品牌經營。","h":"週二至週日 10:00–20:00（舊資料，出發前確認）","p":"","st":"tbc","web":"https://www.google.com/maps/search/?api=1&query=Chuanpisamai+Cafe+Ari","ll":[13.7832,100.5398]});
 /* Ari 排在洽圖洽前面（行程順序：Ari 11:30 → 洽圖洽 12:30） */
 (function(){var o={};Object.keys(REG).forEach(function(k){if(k==='chatuchak')o.ari=REG.ari;if(k!=='ari')o[k]=REG[k];});if(!o.ari)o.ari=REG.ari;Object.keys(REG).forEach(function(k){delete REG[k];});Object.keys(o).forEach(function(k){REG[k]=o[k];});})();
+/* 2026-12-01 寵物類 */
+CAT.pet='寵物用品 Pets';CATZH.pet='寵物用品';
+(function(){
+var GMq=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);};
+var NOTE='⚠️ 含肉的寵物零食、飼料不要帶回台灣，入境會被查；衣服、玩具、牽繩、碗這類用品沒問題。';
+SHOPS.push({id:'s-petsafari-icon',n:'The Pet Safari（ICONSIAM）',r:'icon',loc:'ICONSIAM B1 樓（B106）',c:['pet'],d:'新加坡大型寵物連鎖店的曼谷分店，有很多泰國在地品牌的寵物零食、玩具、衣服和用品，選擇比一般寵物店多。'+NOTE,h:'跟商場一樣，約 10:00–22:00（待確認）',p:'',st:'ok',ll:[13.7265,100.5104],web:GMq('The Pet Safari ICONSIAM'),wl:'Google 地圖',isNew:1});
+SHOPS.push({id:'s-clubpawrents',n:'Club Pawrents by Arak（Siam Paragon）',r:'siam',loc:'Siam Paragon（樓層出發前查商場指南）',c:['pet'],d:'Siam Paragon 的寵物生活館，有寵物用品和寵物時尚服飾，也有美容、SPA、安親服務。Siam Paragon 是寵物友善商場，逛街時可能會遇到很多帶狗狗來逛的人。'+NOTE,h:'跟商場一樣，10:00–22:00',p:'',st:'tbc',ll:[13.7462,100.5348],web:GMq('Club Pawrents by Arak Siam Paragon'),wl:'Google 地圖',isNew:1});
+SHOPS.push({id:'s-cz-pet',n:'洽圖洽 寵物用品區',r:'chatuchak',loc:'Chatuchak 市集內，約 Section 8、9、11、13 一帶（各來源寫法不同，現場看指標）',c:['pet'],d:'整排寵物用品攤位，牽繩、窩、玩具、零食、美容用品都有，最多的是寵物衣服，價格比台灣便宜很多。這區也有賣活體動物，只逛用品就好，活體動物不能帶回台灣。'+NOTE,h:'週六、週日 09:00–18:00',p:'',st:'ok',ll:[13.7999,100.5508],web:GMq('Chatuchak pet section'),wl:'Google 地圖',isNew:1});
+})();
 
 var PHOTOS={'f-apsorn':1,'f-arteasia':1,'f-boost':1,'f-famtime':1,'f-fataLu':1,'f-frans':1,'f-goang':1,'f-goutes':1,'f-gulong':1,'f-herehai':1,'f-homduan':1,'f-jayfai':1,'f-jeho':1,'f-khao':1,'f-khaokhamoo':1,'f-khaosan':1,'f-kolunh':1,'f-kpanich':1,'f-limngow':1,'f-maevaree':1,'f-mahasamut':1,'f-naam':1,'f-naiek':1,'f-naiyong':1,'f-nhong':1,'f-oldbread':1,'f-owlcafe':1,'f-peaor':1,'f-pista':1,'f-polo':1,'f-popmartcafe':1,'f-rotiabeedeen':1,'f-rotimaepom':1,'f-rung':1,'f-sabaijai':1,'f-seafoodstation':1,'f-somsak':1,'f-somtumder':1,'f-thipsamai':1,'f-thongsmith':1,'f-urai':1,'f-wattana':1,'f-yaowarat-sea':1,'f-yaowarat-sweet':1,'ph-air':1,'ph-beach':1,'ph-paragon':1,'ph-sp-asiatique':1,'ph-sp-baiwan':1,'ph-sp-centralworld':1,'ph-sp-chatuchak':1,'ph-sp-chula':1,'ph-sp-endless':1,'ph-sp-iconsiam':1,'ph-sp-joe':1,'ph-sp-onemore':1,'ph-sp-palek':1,'ph-sp-saveone':1,'ph-sp-seafood':1,'ph-sp-siam':1,'ph-sp-songwat':1,'ph-sp-t21':1,'ph-sp-train':1,'ph-sp-wararun':1,'ph-sp-zoo':1,'s-absolute':1,'s-adidas-sw':1,'s-akosila':1,'s-alice':1,'s-analog':1,'s-antidotes':1,'s-archi':1,'s-asap':1,'s-backyard':1,'s-baht100':1,'s-blackcactus':1,'s-blocb':1,'s-blulagoon':1,'s-bsj':1,'s-butterbear':1,'s-butterfly':1,'s-carnival':1,'s-chol':1,'s-cinnamon':1,'s-clay':1,'s-cocue':1,'s-commaand':1,'s-copenn':1,'s-cps':1,'s-crybaby':1,'s-cz-craft':1,'s-cz-design':1,'s-daddy':1,'s-dandycosmo':1,'s-darlin':1,'s-deus':1,'s-doublegoose':1,'s-ecotopia':1,'s-everyday':1,'s-fablab':1,'s-fabricity':1,'s-frank':1,'s-frank-sw':1,'s-freitag':1,'s-fundao':1,'s-furugi':1,'s-galerie':1,'s-garcon-siam':1,'s-garcon-sw':1,'s-gashapon':1,'s-gentlewoman':1,'s-getback':1,'s-godung11':1,'s-goodgoods':1,'s-gq':1,'s-greyhound':1,'s-grounder':1,'s-guate':1,'s-hamblepie':1,'s-himma':1,'s-houseofvintage':1,'s-hugcraft':1,'s-iconcraft':1,'s-ifoundsg':1,'s-jaspal':1,'s-jellybunny':1,'s-jigsaw':1,'s-jimthompson':1,'s-journal':1,'s-journal-sw':1,'s-jptoys':1,'s-kakkatoon':1,'s-kanokwan':1,'s-khong':1,'s-kimandco':1,'s-kins19':1,'s-kloset':1,'s-kodangs':1,'s-konfai':1,'s-leisure':1,'s-lemongrass':1,'s-loft':1,'s-lovebug':1,'s-lyn':1,'s-marah':1,'s-matchbox':1,'s-matsuri':1,'s-matter':1,'s-matter-p':1,'s-megaplaza':1,'s-merge':1,'s-minisoland':1,'s-mitr':1,'s-momo':1,'s-mosstories':1,'s-musearia':1,'s-nakamol':1,'s-naraya':1,'s-nguansoon':1,'s-nilene':1,'s-nofe':1,'s-ob':1,'s-ods':1,'s-olddaybloom':1,'s-onest':1,'s-oyster':1,'s-paobay':1,'s-pasaya':1,'s-pastperfect':1,'s-pavi':1,'s-perfect-asia':1,'s-perfect-cz':1,'s-phutawan':1,'s-pinkpvssy':1,'s-plain':1,'s-play':1,'s-pomelo':1,'s-ponystone':1,'s-popmart-cw':1,'s-popmart-icon':1,'s-popmart-pty':1,'s-popmart-sc':1,'s-puff-icon':1,'s-puff-siam':1,'s-ravipa':1,'s-renim':1,'s-saan':1,'s-sculpture':1,'s-sedarw':1,'s-seekkeep':1,'s-seire':1,'s-sellsouls':1,'s-selvedge':1,'s-shoesshi':1,'s-silhouette':1,'s-sitin':1,'s-skonx':1,'s-sleeping':1,'s-sleeveless':1,'s-somuti':1,'s-sooksiam':1,'s-sos':1,'s-soul':1,'s-standoil':1,'s-subdued':1,'s-subdued-sc':1,'s-summer':1,'s-swthrift':1,'s-teenguu':1,'s-thann':1,'s-three0six':1,'s-todaytomorrow':1,'s-toysrus-icon':1,'s-tres':1,'s-tudi':1,'s-unfound':1,'s-urthe':1,'s-valichain':1,'s-vpada':1,'s-wara':1,'s-wat':1,'s-yugana':1,'s-yvis':1};
 
@@ -2011,7 +2021,7 @@ var REGDAY={siam:1,icon:1,ayu:2,chula:5,chatuchak:3,asiatique:3,pattaya:4,songwa
 var ANCHOR={siam:'sp-siam',icon:'sp-iconsiam',chatuchak:'sp-chatuchak',asiatique:'sp-asiatique',pattaya:'sp-t21',songwat:'sp-songwat',cw:'sp-centralworld',ayu:'sp-palek',chula:'sp-chula',ari:'sp-endless'};
 var FOODREG={'Siam':'siam','Chula':'chula','Song Wat':'songwat','Yaowarat':'songwat','Chinatown':'songwat','Pattaya':'pattaya','Pratunam':'cw','Ayutthaya':'ayu','ICONSIAM':'icon','Ari':'ari'};
 var EXDAYS=[[1,'暹羅・ICONSIAM'],[3,'Ari・洽圖洽・河濱夜市'],[4,'芭達雅'],[5,'嵩越路・朱拉'],[6,'CentralWorld']];
-var MCAT={cloth:'dress',bag:'bag',shoe:'shoe',vint:'hanger',acc:'jewel',frag:'perfume',life:'vase',art:'frame',coll:'record',toy:'toy'};
+var MCAT={cloth:'dress',bag:'bag',shoe:'shoe',vint:'hanger',acc:'jewel',frag:'perfume',life:'vase',art:'frame',coll:'record',toy:'toy',pet:'paw'};
 function regOf(o){return o.kind==='shop'?o.o.r:(o.kind==='food'?FOODREG[o.o.area]:null);}
 function mallCands(o){if(!o||regOf(o)!=='siam')return [];var txt=(o.kind==='shop'?o.o.loc:o.o.addr)||'',c=[];
   MALLS.forEach(function(M){var re=new RegExp(M[2].source,'gi'),m;while((m=re.exec(txt))){c.push([m.index,M[0]]);}});
