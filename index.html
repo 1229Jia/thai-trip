@@ -555,7 +555,22 @@ dialog{border:1px solid var(--hair);box-shadow:0 24px 60px rgba(31,42,54,.18)}
 .dlg form{overflow-x:hidden}
 .dlg header button{outline:none!important;-webkit-tap-highlight-color:transparent}.dlg header button:focus-visible{background:#EEF1F5;border-radius:10px}
 .gimg{flex:none;width:52px;height:52px;border-radius:10px;object-fit:contain;border:1px solid var(--hair2);background:#fff}.todo li.done .gimg{opacity:.5}.gnm{display:block;font-weight:600}.gnote{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:1px}.gwhere{margin:-4px 0 2px}.gwarn{background:#FDECEC}.gwarn p{margin:4px 0 0}
-</style></head>
+</style><style>
+#gflist .gdh{margin-top:26px}#gflist .gdh:first-child{margin-top:4px}
+.card.place.gcard{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.gcard .gsum{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.card.place.gcard .th{width:76px;height:76px;min-height:0;flex:none;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--hair2);display:grid;place-items:center}
+.card.place.gcard .th img{width:100%;height:100%;object-fit:contain;position:static}
+.gcard h3{font-size:17px;margin:0 0 3px;line-height:1.3}
+.gcard .m1{font-size:13px;color:var(--muted);line-height:1.45}
+.card.place.gcard.on{opacity:.6;box-shadow:none}.gcard.on h3{text-decoration:line-through}
+.card.place.gcard .gchk{position:static;align-self:center;color:#C3C9D0}.gchk svg{width:20px;height:20px}
+.card.place.gcard .gchk[aria-pressed="true"]{background:#4F9A72;border-color:#4F9A72;color:#fff}
+.gwarn{margin:0;padding:9px 12px;border-radius:12px;background:#FDECEC;color:#9A3A3A;font-size:13px;line-height:1.5}
+#gftodo[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gprog{padding:12px 14px}
+</style>
+</head>
 <style>.favtip{display:flex;gap:8px;align-items:flex-start;margin:-4px 0 0;padding:9px 12px;border-radius:12px;background:#FBEDE8;color:var(--ink);font-size:13px;line-height:1.5}.favtip .fh{color:var(--hot);font-size:15px;line-height:1.3;flex:none}</style>
 <style>#fo-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#fo-cats .fcat{display:flex;align-items:center;gap:4px;justify-content:flex-start;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid transparent;font-size:14px}#fo-cats .fcat em{margin-left:auto;font-style:normal;font-size:12px;opacity:.7}#fo-cats .fcat[data-fcat=all]{background:#F1F3F6;color:var(--ink)}#fo-cats .f-queue{background:#F8E6E1;color:#8A3A2C}#fo-cats .f-thai{background:#E4F0E6;color:#3D6B47}#fo-cats .f-seafood{background:#E3ECF5;color:#2F5276}#fo-cats .f-street{background:#FDF0D8;color:#86601B}#fo-cats .f-cafe{background:#EDE4D8;color:#6A4E2E}#fo-cats .f-dessert{background:#FCE5EC;color:#9A3557}#fo-cats .f-night{background:#ECE8F6;color:#5A4B8A}#fo-cats .fcat[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}#fo-cats .fcat[aria-pressed=true] em{opacity:.9}</style>
 <style>#v-explore h2.sec,#v-food h2.sec{display:flex;align-items:center}.addbtn{margin-left:auto;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--hot);background:#fff;color:var(--hot);font-size:14px;font-family:var(--font);font-weight:600;cursor:pointer}.addbtn:active{background:#FBEDE8}#v-explore .favtip,#v-food .favtip{margin:2px 0 4px;padding:0;background:none;color:var(--muted);font-size:12.5px;align-items:center;gap:5px}#v-explore .favtip .fh,#v-food .favtip .fh{font-size:13px}#v-explore .exsearch,#v-food .exsearch{margin-bottom:8px}</style>
@@ -851,10 +866,12 @@ dialog{border:1px solid var(--hair);box-shadow:0 24px 60px rgba(31,42,54,.18)}
   </div>
   <div id="ls-gift" class="view" hidden>
     <h2 class="sec"><span data-ic="bag"></span>伴手禮清單</h2>
-    <div class="card" style="background:var(--yama-l)"><div class="row" style="justify-content:space-between"><span>已買</span><span id="gfcount"></span></div><div class="prog" style="margin-top:6px"><i id="gfbar" style="width:0"></i></div><p class="small" style="margin-top:8px">整理自 Threads「泰國 Big C 最值得買的好物」大賽和台灣網友推薦。第 6 天 CentralWorld 對面的 Big C 大多買得到。勾選只存在你的手機。</p></div>
-    <div class="card gwarn"><b>⚠️ 不能帶回台灣</b><p class="small">含肉的東西（肉乾、肉鬆、脆炸雞皮、附肉醬包的泡麵、含肉寵物零食）和新鮮水果，入境會被沒收、重罰。</p></div>
-    <div id="gflist" class="view" style="gap:10px"></div>
-    <button class="btn w" id="gfReset" type="button">清除勾選</button>
+    <div class="card gprog"><div class="row" style="justify-content:space-between"><span>已買</span><span id="gfcount"></span></div><div class="prog" style="margin-top:6px"><i id="gfbar" style="width:0"></i></div><p class="small muted" style="margin-top:8px">整理自 Threads 網友推薦，第 6 天 CentralWorld 對面的 Big C 大多買得到。打勾只存在你的手機。</p></div>
+    <p class="gwarn">⚠️ 含肉的東西（肉乾、雞皮、附肉醬包泡麵、含肉寵物零食）和新鮮水果不能帶回台灣</p>
+    <div class="exsearch"><input id="gfq" class="search" type="search" placeholder="搜尋品名" aria-label="搜尋伴手禮"><button class="fbtn" id="gftodo" type="button" aria-pressed="false">只看還沒買</button></div>
+    <div class="chips" id="gfcats"></div>
+    <div id="gflist" class="view" style="gap:12px"></div>
+    <button class="btn w" id="gfReset" type="button" style="margin-top:6px">清除全部勾選</button>
   </div>
   <div id="ls-backup" class="view" hidden>
     <h2 class="sec"><span data-ic="save"></span>備份與還原</h2>
@@ -3287,17 +3304,36 @@ var GIFT=[
   ['NaRaYa 曼谷包','布包、零錢包、化妝包','naraya'],['KARMAKAMET 香氛','香包、精油、擴香','karmakamet'],['Panpuri 精油','臉部精油、身體油，有人回購 N 次','panpuri'],['Copenn 香氛','包裝漂亮、味道好','copenn'],['源順 調味罐造型髮夾','第 5 天唐人街源順門市；可先 LINE（@sdk5209h）訂購再取貨','spiceclip']]}
 ];
 var GDONE={};try{GDONE=JSON.parse(localStorage.getItem('tdiary-gift')||'{}');}catch(e){}
+var GST={cat:'all',q:'',todo:false};
+var GCOL=[['#E8A33D','#FBF1DF'],['#D9734E','#FBE9E2'],['#8A6A3E','#F3ECE2'],['#4F9A72','#E4F2EA'],['#C9628E','#F8E6EE'],['#5B7FB8','#E6EDF7']];
 function giftKey(g,i){return g+'|'+i;}
+function gEmo(t){return t.split(' ')[0];}function gName(t){return t.replace(/^\S+\s*/,'').replace(/・/g,'・');}
 function renderGift(){
-  var all=0,done=0;
-  var h=GIFT.map(function(G,gi){var n=0;var li=G.l.map(function(x,i){var im=x[2]?'<img class="gimg" loading="lazy" alt="" src="img/g-'+x[2]+'.jpg">':'';var k=giftKey(gi,x[0]),on=!!GDONE[k];all++;if(on){done++;n++;}
-    return '<li class="'+(on?'done':'')+'"><label><input type="checkbox" data-gift="'+esc(k)+'"'+(on?' checked':'')+'>'+im+'<span><b class="gnm">'+esc(x[0])+'</b>'+(x[1]?'<small class="gnote">'+esc(x[1])+'</small>':'')+'</span></label></li>';}).join('');
-    return '<h3 class="ghd">'+G.g+' <span class="small muted">'+n+'/'+G.l.length+'</span></h3>'+(G.w?'<p class="small muted gwhere">📍 '+esc(G.w)+'</p>':'')+'<ul class="todo">'+li+'</ul>';}).join('');
+  var q=GST.q.trim().toLowerCase(),all=0,done=0,h='';
+  GIFT.forEach(function(G,gi){G.l.forEach(function(x){all++;if(GDONE[giftKey(gi,x[0])])done++;});});
+  GIFT.forEach(function(G,gi){
+    if(GST.cat!=='all'&&GST.cat!==String(gi))return;
+    var c=GCOL[gi%GCOL.length],nb=0;
+    var L=G.l.filter(function(x){var on=!!GDONE[giftKey(gi,x[0])];if(on)nb++;return (!GST.todo||!on)&&(!q||(x[0]+' '+(x[1]||'')).toLowerCase().indexOf(q)>-1);});
+    if(!L.length)return;
+    h+='<div class="dgh gdh" style="--c:'+c[0]+';--cl:'+c[1]+'"><div><b>'+esc(gEmo(G.g))+' '+esc(gName(G.g))+'</b><small>'+(G.w?'📍 '+esc(G.w)+'・':'')+'已買 '+nb+' / '+G.l.length+'</small></div></div>';
+    h+=L.map(function(x){var k=giftKey(gi,x[0]),on=!!GDONE[k];
+      return '<article class="card place cpt gcard'+(on?' on':'')+'"><div class="gsum"><div class="th">'+(x[2]?'<img loading="lazy" decoding="async" alt="" src="img/g-'+x[2]+'.jpg">':'')+'</div>'+
+        '<div class="pt"><h3>'+esc(x[0])+'</h3>'+(x[1]?'<div class="m1">'+esc(x[1])+'</div>':'')+'</div></div>'+
+        '<button class="heart gchk" data-gift="'+esc(k)+'" aria-pressed="'+on+'" aria-label="'+(on?'取消已買':'標記已買')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></article>';}).join('');
+  });
   $('#gfcount').textContent=done+' / '+all;$('#gfbar').style.width=(all?Math.round(done/all*100):0)+'%';
-  $('#gflist').innerHTML=h;
+  $('#gflist').innerHTML=h||'<div class="empty">沒有符合的品項。</div>';
+  $('#gfcats').innerHTML='<button class="chip" data-gcat="all" aria-pressed="'+(GST.cat==='all')+'">全部 <em>'+all+'</em></button>'+GIFT.map(function(G,gi){var c=GCOL[gi%GCOL.length];return '<button class="chip dchip" style="--c:'+c[0]+';--cl:'+c[1]+'" data-gcat="'+gi+'" aria-pressed="'+(GST.cat===String(gi))+'">'+esc(gEmo(G.g))+' '+esc(gName(G.g).replace(/ .*$/,'').replace('Threads','網友推薦'))+' <em>'+G.l.length+'</em></button>';}).join('');
+  $('#gftodo').setAttribute('aria-pressed',String(GST.todo));
 }
-document.addEventListener('change',function(e){var c=e.target.closest('[data-gift]');if(!c)return;var k=c.getAttribute('data-gift');if(c.checked)GDONE[k]=1;else delete GDONE[k];try{localStorage.setItem('tdiary-gift',JSON.stringify(GDONE));}catch(_){}renderGift();});
-document.addEventListener('click',function(e){var b=e.target.closest('#gfReset');if(!b)return;GDONE={};try{localStorage.removeItem('tdiary-gift');}catch(_){}renderGift();});
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-gift]');if(c){var k=c.getAttribute('data-gift');if(GDONE[k])delete GDONE[k];else GDONE[k]=1;try{localStorage.setItem('tdiary-gift',JSON.stringify(GDONE));}catch(_){}renderGift();return;}
+  var g=e.target.closest('[data-gcat]');if(g){GST.cat=g.getAttribute('data-gcat');renderGift();return;}
+  if(e.target.closest('#gftodo')){GST.todo=!GST.todo;renderGift();return;}
+  if(e.target.closest('#gfReset')){if(!Object.keys(GDONE).length)return;GDONE={};try{localStorage.removeItem('tdiary-gift');}catch(_){}renderGift();}
+});
+document.addEventListener('input',function(e){if(e.target.id==='gfq'){GST.q=e.target.value;renderGift();}});
 renderGift();
 
 
