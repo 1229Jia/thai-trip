@@ -554,7 +554,7 @@ dialog{border:1px solid var(--hair);box-shadow:0 24px 60px rgba(31,42,54,.18)}
 .dlg header button:focus:not(:focus-visible),.dlg button:focus:not(:focus-visible){outline:none}
 .dlg form{overflow-x:hidden}
 .dlg header button{outline:none!important;-webkit-tap-highlight-color:transparent}.dlg header button:focus-visible{background:#EEF1F5;border-radius:10px}
-.gnm{display:block;font-weight:600}.gnote{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:1px}.gwhere{margin:-4px 0 2px}.gwarn{background:#FDECEC}.gwarn p{margin:4px 0 0}
+.gimg{flex:none;width:52px;height:52px;border-radius:10px;object-fit:contain;border:1px solid var(--hair2);background:#fff}.todo li.done .gimg{opacity:.5}.gnm{display:block;font-weight:600}.gnote{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:1px}.gwhere{margin:-4px 0 2px}.gwarn{background:#FDECEC}.gwarn p{margin:4px 0 0}
 </style></head>
 <style>.favtip{display:flex;gap:8px;align-items:flex-start;margin:-4px 0 0;padding:9px 12px;border-radius:12px;background:#FBEDE8;color:var(--ink);font-size:13px;line-height:1.5}.favtip .fh{color:var(--hot);font-size:15px;line-height:1.3;flex:none}</style>
 <style>#fo-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#fo-cats .fcat{display:flex;align-items:center;gap:4px;justify-content:flex-start;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid transparent;font-size:14px}#fo-cats .fcat em{margin-left:auto;font-style:normal;font-size:12px;opacity:.7}#fo-cats .fcat[data-fcat=all]{background:#F1F3F6;color:var(--ink)}#fo-cats .f-queue{background:#F8E6E1;color:#8A3A2C}#fo-cats .f-thai{background:#E4F0E6;color:#3D6B47}#fo-cats .f-seafood{background:#E3ECF5;color:#2F5276}#fo-cats .f-street{background:#FDF0D8;color:#86601B}#fo-cats .f-cafe{background:#EDE4D8;color:#6A4E2E}#fo-cats .f-dessert{background:#FCE5EC;color:#9A3557}#fo-cats .f-night{background:#ECE8F6;color:#5A4B8A}#fo-cats .fcat[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}#fo-cats .fcat[aria-pressed=true] em{opacity:.9}</style>
@@ -3266,32 +3266,32 @@ if(VIEW==='talk')renderTalk();
 /* ---------- 伴手禮清單（勾選只存在自己手機） ---------- */
 var GIFT=[
  {g:'🏆 Threads 網友大賽推薦',w:'Big C',l:[
-  ['KUNNA 椰奶脆片','入口即化，網友說飛機上吃是珍饈'],['KUNNA 泰奶脆片','口感像在喝泰奶'],['KUNNA 椰子捲','椰奶濃、蛋捲厚又脆（單價較高）'],
-  ['斑斕椰奶脆片','像馬林糖，有人後悔沒多帶'],['冬蔭功口味腰果','網友：真的超好吃'],['Tropadipp 黑巧克力芒果乾','芒果乾裹黑巧克力'],
-  ['羅望子夾心香蕉片','泰國特有，微酸微甜'],['Peelz 香蕉凍乾脆片','約 29 銖'],['Big Sheet 大片烤海苔','約 47 銖'],
-  ['Min Min 西瓜薄荷糖','7-11 也有'],['單顆包裝草本香皂','香皂區挑單獨紙盒／袋裝，約 40–80 銖；紅色紙盒阿公阿嬤牌不推']]},
+  ['KUNNA 椰奶脆片','入口即化，網友說飛機上吃是珍饈','kunna-coco'],['KUNNA 泰奶脆片','口感像在喝泰奶','kunna-tea'],['KUNNA 椰子捲','椰奶濃、蛋捲厚又脆（單價較高）','kunna-roll'],
+  ['斑斕椰奶脆片','像馬林糖，有人後悔沒多帶','pandan'],['冬蔭功口味腰果','網友：真的超好吃','tomyum-cashew'],['Tropadipp 黑巧克力芒果乾','芒果乾裹黑巧克力','tropadipp'],
+  ['羅望子夾心香蕉片','泰國特有，微酸微甜','tamarind-banana'],['Peelz 香蕉凍乾脆片','約 29 銖','peelz'],['Big Sheet 大片烤海苔','約 47 銖','bigsheet'],
+  ['Min Min 西瓜薄荷糖','7-11 也有','minmin'],['單顆包裝草本香皂','香皂區挑單獨紙盒／袋裝，約 40–80 銖；紅色紙盒阿公阿嬤牌不推','soap']]},
  {g:'🍪 經典零食',w:'Big C／7-11',l:[
-  ['小老闆海苔 Tao Kae Noi','泰國限定口味多'],['大哥花生 Koh-Kae','椰漿口味最受歡迎，長輩下酒菜'],['芒果乾','7D 最多人愛；皇家芒果乾較便宜'],
-  ['凍乾芒果糯米脆片','淋椰奶，像芒果糯米飯，6 小包分裝'],['皇家牛乳片','一包約 18 銖，適合整箱分送'],['Pocky／Pretz 泰國限定','榴槤、香蕉、玉米、冬蔭功等'],
-  ["Lay's 泰國限定口味",'打拋葉、鹹蛋黃、香烤魷魚等'],['小熊餅乾 泰國限定','約 95 銖'],['BENTO 魷魚片','看顏色挑辣度，紫色最辣'],
-  ['Oyawa 炸蝦餅',''],['鹹蛋魚皮','IRVINS 較貴，超市有平價款'],['Mag Mag 還魂梅','提神，口味比台灣多']]},
+  ['小老闆海苔 Tao Kae Noi','泰國限定口味多','taokaenoi'],['大哥花生 Koh-Kae','椰漿口味最受歡迎，長輩下酒菜','kohkae'],['芒果乾','7D 最多人愛；皇家芒果乾較便宜','mango7d'],
+  ['凍乾芒果糯米脆片','淋椰奶，像芒果糯米飯，6 小包分裝','mangosticky'],['皇家牛乳片','一包約 18 銖，適合整箱分送','milktab'],['Pocky／Pretz 泰國限定','榴槤、香蕉、玉米、冬蔭功等','pocky'],
+  ["Lay's 泰國限定口味",'打拋葉、鹹蛋黃、香烤魷魚等','lays'],['小熊餅乾 泰國限定','約 95 銖','koala'],['BENTO 魷魚片','看顏色挑辣度，紫色最辣','bento'],
+  ['Oyawa 炸蝦餅','','oyawa'],['鹹蛋魚皮','IRVINS 較貴，超市有平價款','fishskin']]},
  {g:'🧋 飲料・調味',w:'Big C',l:[
-  ['手標牌泰式奶茶粉 ChaTraMue','紅罐經典；也有 3 合 1 沖泡包'],['泰國泡麵','MAMA、YUM YUM；含肉醬包的別買'],['泰式料理調味包','打拋、綠咖哩、冬蔭功；Blue Elephant 較高級'],
-  ['皇家蜂蜜','擠管包裝很方便'],['源順手牌胡椒／香料','第 5 天唐人街門市']]},
+  ['手標牌泰式奶茶粉 ChaTraMue','紅罐經典；也有 3 合 1 沖泡包','chatramue'],['泰國泡麵','MAMA、YUM YUM；含肉醬包的別買','mama'],['泰式料理調味包','打拋、綠咖哩、冬蔭功；Blue Elephant 較高級','curry'],
+  ['皇家蜂蜜','擠管包裝很方便','honey'],['源順手牌胡椒／香料','第 5 天唐人街門市','pepper']]},
  {g:'🌿 藥品・生活',w:'藥妝店較便宜（網友：Big C 外面的藥局更便宜）',l:[
-  ['鼻通 八仙筒／Peppermint Field',''],['臥佛寺按摩膏、青草膏',''],['Counterpain 酸痛藥膏',''],['蛇牌爽身粉','涼感款'],
-  ['DENTISTE 牙膏','網友排名第一，美白有感'],['POND\'S 防曬痱子粉','7-11 約 49 銖'],['草本仙楂丸','7-11']]},
+  ['鼻通 八仙筒／Peppermint Field','','poysian'],['臥佛寺按摩膏、青草膏','','watpo'],['Counterpain 酸痛藥膏','','counterpain'],['蛇牌爽身粉','涼感款','snake'],
+  ['DENTISTE 牙膏','網友排名第一，美白有感','dentiste'],['POND\'S 防曬痱子粉','7-11 約 49 銖','ponds']]},
  {g:'💄 美妝保養',w:'藥妝店',l:[
-  ['Mistine 防曬／眼線',''],['BEAUTY BUFFET 牛奶系列',''],['Snail White／Rojukiss 面膜',''],['Pinnara 椰子油精華','約 89 銖']]},
+  ['Mistine 防曬／眼線','','mistine'],['BEAUTY BUFFET 牛奶系列','','beautybuffet'],['Snail White／Rojukiss 面膜','','snailwhite'],['Pinnara 椰子油精華','約 89 銖','pinnara']]},
  {g:'🎁 質感小物',w:'',l:[
-  ['NaRaYa 曼谷包','布包、零錢包、化妝包'],['KARMAKAMET 香氛','香包、精油、擴香']]}
+  ['NaRaYa 曼谷包','布包、零錢包、化妝包','naraya'],['KARMAKAMET 香氛','香包、精油、擴香','karmakamet']]}
 ];
 var GDONE={};try{GDONE=JSON.parse(localStorage.getItem('tdiary-gift')||'{}');}catch(e){}
 function giftKey(g,i){return g+'|'+i;}
 function renderGift(){
   var all=0,done=0;
-  var h=GIFT.map(function(G,gi){var n=0;var li=G.l.map(function(x,i){var k=giftKey(gi,x[0]),on=!!GDONE[k];all++;if(on){done++;n++;}
-    return '<li class="'+(on?'done':'')+'"><label><input type="checkbox" data-gift="'+esc(k)+'"'+(on?' checked':'')+'><span><b class="gnm">'+esc(x[0])+'</b>'+(x[1]?'<small class="gnote">'+esc(x[1])+'</small>':'')+'</span></label></li>';}).join('');
+  var h=GIFT.map(function(G,gi){var n=0;var li=G.l.map(function(x,i){var im=x[2]?'<img class="gimg" loading="lazy" alt="" src="img/g-'+x[2]+'.jpg">':'';var k=giftKey(gi,x[0]),on=!!GDONE[k];all++;if(on){done++;n++;}
+    return '<li class="'+(on?'done':'')+'"><label><input type="checkbox" data-gift="'+esc(k)+'"'+(on?' checked':'')+'>'+im+'<span><b class="gnm">'+esc(x[0])+'</b>'+(x[1]?'<small class="gnote">'+esc(x[1])+'</small>':'')+'</span></label></li>';}).join('');
     return '<h3 class="ghd">'+G.g+' <span class="small muted">'+n+'/'+G.l.length+'</span></h3>'+(G.w?'<p class="small muted gwhere">📍 '+esc(G.w)+'</p>':'')+'<ul class="todo">'+li+'</ul>';}).join('');
   $('#gfcount').textContent=done+' / '+all;$('#gfbar').style.width=(all?Math.round(done/all*100):0)+'%';
   $('#gflist').innerHTML=h;
